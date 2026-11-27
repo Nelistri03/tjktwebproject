@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+}
+
+body {
+    background-color: #eef0f3;
+    min-height: 100vh;
+}
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background-color: #0b132b;
+    color: #ffffff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+}
+
+.sidebar-profile {
+    text-align: center;
+    margin-bottom: 25px; /* Jarak profil ke menu */
+}
+
+.sidebar-profile .avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.sidebar-profile p {
+    font-size: 13px;
+    font-family: serif;
+    color: #e2e8f0;
+}
+
+.sidebar-nav {
+    width: 100%;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    text-align: center;
+}
+
+.sidebar-nav li {
+    margin-bottom: 6px;
+}
+
+.sidebar-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* Kapsul Highlight untuk menu Aktif */
+.sidebar-nav a.active {
+    background: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.2);
+    border-radius: 20px;
+}
+
+.sidebar-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: auto; /* Mendorong tombol keluar otomatis nempel ke paling bawah */
+    padding-bottom: 10px;
+}
+
+.btn-keluar {
+    background-color: #ff0000;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+    flex: 1;
+    margin-left: 220px; /* Mencegah konten tertutup sidebar fixed */
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.card-form {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 750px;
+    border-radius: 25px;
+    padding: 30px 45px 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.page-title {
+    text-align: center;
+    color: #05174d;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #e5e7eb;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* Banner Dropzone */
+.banner-wrapper {
+    border: 1px solid #64748b;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* ================= DROPZONE & BANNER LINGKARAN ================= */
+.dropzone {
+    border: 1px dashed #64748b;
+    border-radius: 50%; /* Membuat area dropzone jadi bulat */
+    width: 280px;        /* Ukuran lebar lingkaran */
+    height: 280px;       /* Ukuran tinggi lingkaran (harus sama agar pas bulat) */
+    margin: 0 auto;      /* Posisi otomatis di tengah */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;    /* Supaya isi di dalam tidak keluar jalur lingkaran */
+    background-color: #fafafa;
+}
+
+.btn-upload {
+    display: inline-block;
+    background-color: #e2e8f0;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    border: 1px solid #cbd5e1;
+}
+
+.dropzone-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.dropzone-sub {
+    font-size: 10px;
+    color: #64748b;
+}
+
+/* File Custom Input (Logo) */
+.file-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.file-label {
+    width: 120px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.btn-pilih-file {
+    background-color: #5a32bd;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 16px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.file-status {
+    font-size: 12px;
+    color: #475569;
+}
+
+/* Tombol Simpan */
+.form-action {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-simpan {
+    background-color: #0038ff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    padding: 10px 45px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 56, 255, 0.3);
+}
+
+/* 2. Hover Menu Sidebar (yang sedang tidak aktif) */
+.sidebar-nav a:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transform: translateX(4px); /* Efek sedikit bergeser ke kanan */
+}
+
+.btn-keluar:hover {
+    background-color: #d90000;
+    box-shadow: 0 6px 16px rgba(255, 0, 0, 0.5);
+    transform: translateY(-2px); /* Efek sedikit terangkat */
+}
+
+.btn-upload:hover {
+    background-color: #cbd5e1;
+    border-color: #94a3b8;
+    color: #020617;
+    transform: translateY(-1px);
+}
+
+/* 5. Hover Tombol Pilih File (Ungu) */
+.btn-pilih-file:hover {
+    background-color: #392181;
+    box-shadow: 0 4px 12px rgba(115, 82, 199, 0.4);
+    transform: translateY(-1px);
+}
+
+/* 6. Hover Tombol Simpan (Biru Utama) */
+.btn-simpan:hover {
+    background-color: #002acc;
+    box-shadow: 0 6px 18px rgba(0, 56, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+/* Efek Tombol Saat Ditekan/Klik (Active Click) */
+.btn-simpan:active,
+.btn-keluar:active,
+.btn-pilih-file:active,
+.btn-upload:active {
+    transform: translateY(0);
+}
+
+/* ================= PREVIEW BANNER & LOGO ================= */
+/* Kotak Preview Banner berbentuk Bulat */
+.banner-preview-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Disembunyikan sebelum ada file yang dipilih */
+    background: #ffffff;
+    z-index: 10;
+}
+
+.banner-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Foto otomatis memenuhi lingkaran tanpa gepeng */
+}
+
+.logo-preview-small {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #cbd5e1;
+    margin-left: 15px;
+    display: none; /* Sembunyikan default sebelum ada file dipilih */
+    vertical-align: middle;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}

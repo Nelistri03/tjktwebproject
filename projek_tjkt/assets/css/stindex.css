@@ -1,0 +1,1103 @@
+/* Reset margin bawaan browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;  
+}
+
+body {
+    background-color: #ebedf0;
+}
+
+/* ============================
+   NAVBAR (KAPSUL MELAYANG)
+   ============================ */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 8%;
+    width: 60%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 30px;
+    background-color: #ffffff;
+    border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+}
+
+.nav-logo img {
+    height: 35px;
+    margin-right: 5px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.nav-menu a:hover {
+    color: #1d4ed8;
+}
+
+.pemisah {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+/* --- EFEK HOVER TIMBUL TOMBOL MASUK --- */
+.nav-login a {
+    background-color: #002acc;
+    color: #ffffff;
+    border: none;
+    padding: 6px 20px;
+    border-radius: 12px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 12px rgba(0, 42, 204, 0.25);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.3s ease, 
+                background-color 0.25s ease;
+}
+
+.nav-login a:hover {
+    background-color: #383292;
+    transform: translateY(-3px) scale(1.05); /* Timbul ke atas + Agak Membesar */
+    box-shadow: 0 8px 20px rgba(0, 42, 204, 0.4);
+}
+
+.bg-shape {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45%;
+    height: 95%;
+    background-image: url('../img/background2.svg');
+    background-size: contain;
+    background-position: top right;
+    background-repeat: no-repeat;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ============================
+   HERO SECTION
+   ============================ */
+.hero-container {
+    margin-top: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 8%;
+    z-index: 10;
+}
+
+.hero-left {
+    width: 55%;
+}
+
+.hero-left h1 {
+    font-size: 48px;
+    color: #1e293b;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-left h1 span {
+    color: #1d4ed8;
+}
+
+.hero-left p {
+    font-family: "Gveret Levin", cursive;
+    font-size: 20px;
+    color: #64748b;
+    font-style: normal;
+    font-weight: 500;
+    margin-bottom: 60px;
+}
+
+.hero-features {
+    display: flex;
+    gap: 20px;
+}
+
+/* --- EFEK HOVER TIMBUL 3 BOX KEUNGGULAN --- */
+.feature-box {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 20px 15px;
+    width: 160px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ffffff;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.35s ease, 
+                border-color 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-8px); /* Terangkat ke atas 8px */
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12); /* Bayangan makin soft dan dalam */
+    border-color: #e2e8f0;
+}
+
+.text-icon {
+    font-size: 24px;
+    color: #000000;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.feature-box:hover .text-icon {
+    transform: scale(1.15); /* Icon di dalam box ikut membesar sedikit */
+    color: #1d4ed8;
+}
+
+.feature-box span {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #02152e;
+    line-height: 1.4;
+}
+
+.hero-right {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- EFEK HOVER TIMBUL BANNER LINGKARAN HERO --- */
+.hero-image-circle {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 5px solid #ffffff;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.4s ease;
+}
+
+.hero-image-circle:hover {
+    transform: translateY(-10px) scale(1.03); /* Naik 10px + sedikit membesar */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); /* Bayangan lebih timbul */
+}
+
+.hero-image-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.hero-image-circle:hover img {
+    transform: scale(1.06); /* Zoom halus gambarnya saat di-hover */
+}
+
+/* --- EFEK HOVER TIMBUL TOMBOL LIHAT WEBSITE SEKOLAH --- */
+.btn-web-sekolah {
+    background-color: #ef4444;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 60px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 14px;
+    position: absolute;
+    bottom: -55px;
+    right: 20px;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.3s ease, 
+                background-color 0.25s ease;
+}
+
+.btn-web-sekolah:hover {
+    background-color: #dc2626;
+    transform: translateY(-5px); /* Terangkat ke atas 5px */
+    box-shadow: 0 10px 22px rgba(239, 68, 68, 0.55); /* Bayangan merah timbul */
+}
+
+/* ==========================================
+   SECTION PROFIL & FASILITAS
+   ========================================== */
+.section-profil {
+    padding: 40px 8%;
+    background-color: #ebedf0;
+}
+
+/* Badge Kanan Atas */
+.badge-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.badge-profil {
+    background-color: #fde8e0;
+    color: #f97316;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 22px;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+/* BARIS 1: Perjalanan Kami (Title Kiri, Text Kanan) */
+.row-perjalanan {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+    margin-bottom: 60px;
+}
+
+.perjalanan-title {
+    flex: 1;
+}
+
+.perjalanan-title h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.perjalanan-desc {
+    flex: 2;
+}
+
+.perjalanan-desc p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* BARIS 2: Fasilitas (Cards Kiri, Title Kanan) */
+.row-fasilitas {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.profil-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.profil-left {
+    flex: 1.2;
+}
+
+.profil-left h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.profil-left p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.profil-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.profil-right h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+/* Grid Fasilitas 3 Kolom Sejajar */
+.fasilitas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: stretch;
+}
+
+.fasilitas-cards {
+    flex: 2.2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* --- EFEK HOVER TIMBUL SMOOTH PADA KARTU FASILITAS --- */
+.fasilitas-card {
+    background-color: #ffffff;
+    padding: 25px 18px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.35s ease, 
+                border-color 0.3s ease;
+}
+
+.fasilitas-card:hover {
+    transform: translateY(-8px); /* Terangkat lebih tinggi dan mulus */
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1); /* Bayangan makin dalam */
+    border-color: #e2e8f0;
+}
+
+.fasilitas-icon {
+    font-size: 30px;
+    color: #334155;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Ikon ikut membesar dan berubah warna saat kartu di-hover */
+.fasilitas-card:hover .fasilitas-icon {
+    transform: scale(1.15);
+    color: #1d4ed8;
+}
+
+.fasilitas-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.fasilitas-card p {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.fasilitas-title {
+    flex: 1;
+    text-align: right;
+}
+
+.fasilitas-title h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+}
+/* ==========================================
+   SECTION SOSOK, SERTIFIKASI & KARIR LULUSAN
+   ========================================== */
+.section-sosok-karir {
+    padding: 60px 8%;
+    background-color: #ebedf0;
+}
+
+/* Bagian Sosok Guru */
+.guru-container-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 70px;
+}
+
+.guru-info-box {
+    flex: 1.1;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.guru-info-box h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.guru-info-box p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.slider-nav-btns {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-slider {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background-color: #0038ff;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 56, 255, 0.3);
+    transition: 0.2s;
+}
+
+.btn-slider:hover {
+    background-color: #002acc;
+    transform: scale(1.05);
+}
+
+/* Slider Horizontal Guru */
+.guru-slider {
+    flex: 2.2;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 5px 20px 5px;
+    scrollbar-width: none; /* Hilangkan scrollbar di Firefox */
+}
+
+.guru-slider::-webkit-scrollbar {
+    display: none; /* Hilangkan scrollbar di Chrome/Safari */
+}
+
+.guru-card {
+    width: 240px;           /* Dikunci fix agar lebarnya tidak bisa melar */
+    min-width: 240px;
+    max-width: 240px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.guru-foto {
+    width: 100%;
+    height: 280px;
+    background-color: #cbd5e1;
+}
+
+.guru-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.guru-detail {
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    overflow: hidden;       /* Mencegah isi dalam detail keluar batas card */
+    box-sizing: border-box;
+}
+
+.guru-detail h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.guru-jabatan {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+}
+
+.guru-detail p {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.4;
+    
+    /* Penguncian total agar teks panjang / ber-spasi wajib turun ke bawah */
+    max-height: 55px;
+    overflow-y: auto;
+    width: 100%;
+    box-sizing: border-box;
+    word-break: break-word;     
+    overflow-wrap: break-word;   
+    white-space: normal;        /* Memaksa teks mengikuti lebar kontainer dan turun baris */
+    padding-right: 4px;
+    scrollbar-width: thin;
+}
+
+/* Bagian Bawah: Sertifikasi & Karir */
+.sertifikasi-karir-container {
+    background: linear-gradient(135deg, #0b132b, #3b1c41);
+    border-radius: 30px;
+    padding: 50px 40px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 20px 20px rgba(11, 19, 43, 0.2);
+}
+
+.box-info-dark {
+    flex: 1.3;
+    color: #ffffff;
+}
+
+.box-info-dark h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.list-info {
+    list-style: none;
+}
+
+.list-info li {
+    margin-bottom: 18px;
+    position: relative;
+    padding-left: 15px;
+    border-left: 3px solid #3b82f6;
+}
+
+.list-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 3px;
+}
+
+.list-info p {
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.box-foto-tengah {
+    flex: 1;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    border: 4px solid rgba(255,255,255,0.1);
+}
+
+.box-foto-tengah img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   SECTION ARTIKEL / KABAR TERKINI
+   ========================================== */
+.section-artikel {
+    padding: 60px 8%;
+    background-color: #f1f3f6;
+    position: relative;
+}
+
+.badge-artikel {
+    background-color: #fce7f3;
+    color: #db2777;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 22px;
+    border-radius: 20px;
+}
+
+.artikel-title-center {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 25px;
+}
+
+/* Badge Counter Kiri */
+.artikel-header-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.badge-counter {
+    display: inline-flex;
+    align-items: center;
+    background-color: #f97316;
+    color: #ffffff;
+    border-radius: 30px;
+    padding: 4px 18px 4px 6px;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+}
+
+.counter-num {
+    background-color: #ea580c;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.counter-text {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Wrapper Slider Artikel */
+.artikel-slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-art-arrow {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #2563eb;
+    cursor: pointer;
+    z-index: 10;
+    padding: 10px;
+    transition: 0.2s;
+}
+
+.btn-art-arrow:hover {
+    color: #1d4ed8;
+    transform: scale(1.15);
+}
+
+.artikel-slider {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 15px 20px 30px 20px; /* Tambah padding kiri-kanan sedikit */
+    scrollbar-width: none;
+    justify-content: flex-start;  /* <-- Ubah dari center jadi flex-start */
+    scroll-snap-type: x mandatory; /* <-- Agar pergerakan geser pas menempel di card */
+}
+
+.artikel-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* Card Artikel */
+.artikel-card {
+    min-width: 280px;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    scroll-snap-align: start; /* <-- Mengunci posisi card pas di awal pandangan */
+}
+
+.artikel-img-box {
+    width: 240px;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    background-color: #cbd5e1;
+    z-index: 1;
+}
+
+.artikel-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artikel-content-box {
+    width: 100%;
+    background-color: #0b132b;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 22px 18px 15px;
+    margin-top: -35px;
+    z-index: 2;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(11, 19, 43, 0.25);
+}
+
+.artikel-content-box h3 {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.artikel-content-box p {
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.link-selengkapnya-art {
+    display: inline-block;
+    font-size: 11px;
+    color: #93c5fd;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.link-selengkapnya-art:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   MODAL OVERLAY (MELAYANG PRESISI DI TENGAH)
+   ========================================== */
+.modal-overlay-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.6); /* Transparan gelap */
+    backdrop-filter: blur(4px);
+    z-index: 9999; /* Paling atas agar tidak tertutup */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-card-custom {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 480px;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: modalPop 0.25s ease-out;
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.btn-tutup-news {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 8px 35px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    transition: 0.2s;
+}
+
+.btn-tutup-news:hover {
+    background-color: #dc2626;
+}
+
+/* Efek Hover untuk Card Artikel */
+.artikel-card {
+    transition: transform 0.3s ease;
+}
+
+.artikel-card:hover {
+    transform: translateY(-8px);
+}
+
+.artikel-card:hover .artikel-img-box {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.artikel-card:hover .artikel-content-box {
+    box-shadow: 0 14px 30px rgba(11, 19, 43, 0.35);
+}
+
+/* ==========================================
+   SECTION GALERI / CERITA DI BALIK LENSA
+   ========================================== */
+.section-galeri {
+    padding: 60px 8%;
+    background-color: #ebedf0;
+}
+
+.badge-galeri {
+    background-color: #fce7f3;
+    color: #db2777;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 22px;
+    border-radius: 20px;
+}
+
+.galeri-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.galeri-main-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.galeri-desc-box {
+    max-width: 320px;
+    text-align: right;
+}
+
+.galeri-desc-box p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* Container CSS Grid (Mengunci Tinggi & Lebar Otomatis) */
+.galeri-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-auto-rows: 210px; /* Tinggi dasar tiap kotak */
+    grid-auto-flow: dense;  /* Otomatis mengisi celah kosong */
+    gap: 20px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* Item Gambar Standar (Portrait / Square) */
+.galeri-item {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #cbd5e1;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeri-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mencegah gambar gepeng dan mengisi area penuh */
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* KHUSUS FOTO LANDSCAPE: Mengambil 2 Kolom Sekaligus (Persis Mockup!) */
+.galeri-item.galeri-landscape {
+    grid-column: span 2;
+}
+
+/* Efek Hover: Timbul (Shadow) + Zoom Dikit */
+.galeri-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.galeri-item:hover img {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   FOOTER / SECTION KONTAK (DARK THEME)
+   ========================================== */
+.footer-kontak {
+    background-color: #1e1e28;
+    color: #ffffff;
+    padding: 35px 8% 35px; /* Padding atas-bawah dikurangi agar posisi naik */
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Kolom Brand & Alamat */
+.col-brand {
+    flex: 1.2;
+}
+
+.footer-logos {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.logo-foot {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.col-brand h3 {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.footer-alamat {
+    font-size: 12px;
+    color: #a0aec0;
+    line-height: 1.6;
+    max-width: 260px;
+}
+
+/* Kolom Navigasi */
+.col-nav {
+    flex: 0.8;
+}
+
+.col-nav h4, .col-contact h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.col-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.col-nav ul li {
+    margin-bottom: 8px;
+}
+
+.col-nav ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.col-nav ul li a:hover {
+    color: #60a5fa;
+    padding-left: 4px;
+}
+
+/* Kolom Hubungi Kami */
+.col-contact {
+    flex: 1.2;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-list li {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-list li i {
+    width: 16px;
+    color: #93c5fd;
+}
+
+/* Kolom Peta & Judul Kanan */
+.col-map {
+    flex: 1.8;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.map-header-text {
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.map-header-text h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.map-header-text span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Frame Peta Google Maps (Dinaikkan & Buka Interaksi Drag) */
+/* Frame Peta Google Maps Interaktif */
+.map-box {
+    width: 100%;
+    max-width: 360px;
+    height: 160px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    background-color: #cbd5e1;
+    position: relative;
+    z-index: 10;
+}
+
+/* Memaksa Iframe Google Maps Menerima Drag & Click Langsung */
+.map-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    pointer-events: auto !important; /* Mencegah elemen penutup/overlay */
+}
